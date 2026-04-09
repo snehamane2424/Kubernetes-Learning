@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3          # This tells K8s to always keep 3 pods running
+  selector:
+    matchLabels:
+      app: nginx       # This is how the Deployment finds its pods
+  template:            # This is the "blueprint" for the pods
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
